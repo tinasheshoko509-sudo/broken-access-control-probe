@@ -99,14 +99,20 @@ Full write-up: [`docs/architecture.md`](docs/architecture.md).
 ## Screenshots: the same technique at platform scale
 
 These are from a full security platform I built in which this access-control
-engine is one component. All three are scoped to the public OWASP Juice Shop
-demo target.
+engine is one component. All are scoped to the public OWASP Juice Shop demo
+target.
 
 | | |
 |---|---|
+| **Live Testing** — register a target and run it from the outside | ![live testing](screenshots/live-testing-juice.png) |
 | **Read-only pass** (safe against a live app) | ![look mode](screenshots/look-mode-findings.png) |
 | **Active pass** (proves what the read-only pass suspects) | ![strong mode](screenshots/strong-mode-findings.png) |
 | **A proven finding**, with the exact request and endpoint | ![evidence](screenshots/proven-access-control.png) |
+
+A full **DAST report** is generated from the run — executive summary, severity
+breakdown, methodology, and every finding with its evidence:
+
+![DAST report](screenshots/dast-report-juice.png)
 
 ---
 
