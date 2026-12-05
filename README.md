@@ -105,9 +105,16 @@ target.
 | | |
 |---|---|
 | **Live Testing** — register a target and run it from the outside | ![live testing](screenshots/live-testing-juice.png) |
+| **Choose the test mode** — read-only (safe on a live site) or active read-and-write, with two test accounts to compare what each can reach | ![mode select](screenshots/live-testing-mode-select.png) |
 | **Read-only pass** (safe against a live app) | ![look mode](screenshots/look-mode-findings.png) |
 | **Active pass** (proves what the read-only pass suspects) | ![strong mode](screenshots/strong-mode-findings.png) |
 | **A proven finding**, with the exact request and endpoint | ![evidence](screenshots/proven-access-control.png) |
+
+**Full finding detail** — the numbered requests that prove it (the same action
+as one user, as another, and signed out), the raw responses, a copy-paste `curl`
+to reproduce, the fix, and the CWE / OWASP mapping:
+
+![finding detail](screenshots/finding-detail-ai-verify.png)
 
 A full **DAST report** is generated from the run — executive summary, severity
 breakdown, methodology, and every finding with its evidence:
