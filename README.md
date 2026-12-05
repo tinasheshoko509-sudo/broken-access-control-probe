@@ -117,6 +117,15 @@ breakdown, methodology, and every finding with its evidence:
 
 ---
 
+## Tools
+
+- **Node.js** (≥20) — runtime for the `accesscheck` CLI; zero third-party dependencies (uses the built-in `fetch` and `node:fs`).
+- **OWASP Juice Shop** — the intentionally-vulnerable application used as the demo target.
+- **OWASP ZAP** — the industry-standard DAST scanner used as the benchmark baseline (see below).
+- **SentinelShield** *(custom-built — my own security platform)* — where the screenshots come from; this repository ships a small standalone re-implementation of its access-control technique, not the platform itself.
+
+---
+
 ## Benchmarking
 
 The platform's access-control checking was benchmarked against
