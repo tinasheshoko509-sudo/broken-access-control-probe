@@ -1,0 +1,32 @@
+{
+  "_comment": "Demo manifest for OWASP Juice Shop (https://github.com/juice-shop/juice-shop). Run Juice Shop locally first, e.g. `docker run --rm -p 3000:3000 bkimminich/juice-shop`, then: `node src/cli.js demo/juice-shop.json --allow-writes`. Juice Shop is an intentionally vulnerable app built for this kind of testing. Never point this at a system you are not authorized to test.",
+  "baseUrl": "http://localhost:3000",
+  "principals": [
+    { "name": "anon" },
+    { "name": "alice", "headers": { "Authorization": "Bearer REPLACE_WITH_ALICE_TOKEN" } },
+    { "name": "bob", "headers": { "Authorization": "Bearer REPLACE_WITH_BOB_TOKEN" } }
+  ],
+  "checks": [
+    {
+      "name": "Product catalogue entry should only be editable by an admin",
+      "method": "PUT",
+      "path": "/api/Products/1",
+      "owner": "admin",
+      "body": { "description": "edited-by-accesscheck" }
+    },
+    {
+      "name": "Challenge hint should only be editable by an admin",
+      "method": "PUT",
+      "path": "/api/Hints/1",
+      "owner": "admin",
+      "body": { "text": "edited-by-accesscheck" }
+    },
+    {
+      "name": "A user's basket should be readable only by its owner (IDOR)",
+      "method": "GET",
+      "path": "/rest/basket/2",
+      "owner": "bob",
+      "_note": "alice reading bob's basket proves a horizontal access-control gap. Needs real tokens in the principals above."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "findings": [
+    {
+      "severity": "critical",
+      "kind": "missing-authentication",
+      "check": "Product catalogue entry should only be editable by an admin",
+      "request": "PUT /api/Products/1",
+      "principal": "anon",
+      "status": 200,
+      "evidence": "PUT /api/Products/1 returned 200 with no token — anyone can reach it"
+    },
+    {
+      "severity": "critical",
+      "kind": "missing-authentication",
+      "check": "Challenge hint should only be editable by an admin",
+      "request": "PUT /api/Hints/1",
+      "principal": "anon",
+      "status": 200,
+      "evidence": "PUT /api/Hints/1 returned 200 with no token — anyone can reach it"
+    }
+  ],
+  "ran": 2,
+  "baseUrl": "http://localhost:3000"
+}

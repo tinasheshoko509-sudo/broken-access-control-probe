@@ -1,0 +1,25 @@
+{
+  "name": "accesscheck",
+  "version": "0.1.0",
+  "description": "A broken-access-control probe: replays requests as the wrong user to prove which endpoints skip their authorization check.",
+  "type": "module",
+  "bin": {
+    "accesscheck": "src/cli.js"
+  },
+  "scripts": {
+    "demo": "node src/cli.js demo/juice-shop.json --allow-writes"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "Tinashe Shoko",
+  "keywords": [
+    "security",
+    "broken-access-control",
+    "idor",
+    "dast",
+    "owasp",
+    "authorization-testing"
+  ]
+}
