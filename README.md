@@ -134,6 +134,36 @@ targets (Juice Shop, NodeGoat), using independently hand-written answer sheets o
 the real holes in each app as ground truth. Detailed figures are kept out of this
 public repository.
 
+### How the answer sheets were built
+
+Each app's answer sheet — the list of real vulnerabilities a tool is scored
+against — is built the same way, from the same sources, in the same order.
+
+**Rules**
+
+- The sheet is written and frozen **before** any scanner runs on the app.
+- Nothing on the sheet comes from any scanner's output, so no tool is scored
+  against its own results.
+- A vulnerability goes on the sheet only after a direct request confirms it.
+- The sheet also lists things a tool **must stay quiet on** (to catch false
+  alarms) and excluded items, each with a reason.
+- Each tool runs once against the frozen sheet, with no tool changes in between.
+
+**Sources — all five, every app**
+
+1. **Published findings** — the app author's official list of known
+   vulnerabilities.
+2. **Reading the code** — routes with no sign-in check, record-by-id routes with
+   no ownership check, missing role checks, extra or secret fields in responses,
+   headers, cross-origin sharing, cookies, error handling, exposed docs and debug
+   routes.
+3. **Known vulnerabilities in dependencies** — library versions checked against
+   published CVEs.
+4. **The OWASP Web Security Testing Guide** — walked item by item.
+5. **Confirmation by hand** — every candidate from sources 1–4 is tested
+   directly and marked confirmed, real-but-not-reachable, or false (dropped, with
+   the reason).
+
 ---
 
 ## Safety
