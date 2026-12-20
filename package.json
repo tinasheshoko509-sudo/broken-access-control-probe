@@ -8,7 +8,7 @@
   },
   "scripts": {
     "demo": "node src/cli.js demo/juice-shop.json --allow-writes",
-    "test": "node --test \"test/**/*.test.js\""
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20"
