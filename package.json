@@ -7,7 +7,8 @@
     "accesscheck": "src/cli.js"
   },
   "scripts": {
-    "demo": "node src/cli.js demo/juice-shop.json --allow-writes"
+    "demo": "node src/cli.js demo/juice-shop.json --allow-writes",
+    "test": "node --test \"test/**/*.test.js\""
   },
   "engines": {
     "node": ">=20"

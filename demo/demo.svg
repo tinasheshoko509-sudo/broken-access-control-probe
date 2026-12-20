@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" font-family="SFMono-Regular,Consolas,Menlo,monospace" font-size="13">
+<style>
+ .t{fill:#d0d0d0}.g{fill:#8ae234}.r{fill:#ef2929}.y{fill:#fce94f}.d{fill:#888}.c{fill:#34e2e2}
+ svg{background:#0c0c0c}
+</style>
+<rect width="820" height="300" rx="8" fill="#0c0c0c"/>
+<rect width="820" height="28" rx="8" fill="#1e1e1e"/>
+<circle cx="18" cy="14" r="5" fill="#ff5f56"/><circle cx="38" cy="14" r="5" fill="#ffbd2e"/><circle cx="58" cy="14" r="5" fill="#27c93f"/>
+<text x="410" y="18" text-anchor="middle" class="d" font-size="11">accesscheck — broken access control on OWASP Juice Shop</text>
+<animate attributeName="opacity" from="1" to="1" begin="0s" dur="7s" repeatCount="indefinite"/>
+<text x="16" y="44" class="c" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.00s" dur="0.12s" fill="freeze"/>$ node src/cli.js demo/juice-shop.json --allow-writes</text>
+<text x="16" y="64" class="t" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.50s" dur="0.12s" fill="freeze"/></text>
+<text x="16" y="84" class="t" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.00s" dur="0.12s" fill="freeze"/>accesscheck — http://localhost:3000</text>
+<text x="16" y="104" class="g" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.50s" dur="0.12s" fill="freeze"/>2 unauthorized attempts replayed, 2 access-control hole(s) proven</text>
+<text x="16" y="124" class="t" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="2.00s" dur="0.12s" fill="freeze"/></text>
+<text x="16" y="144" class="r" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="2.50s" dur="0.12s" fill="freeze"/>  CRITICAL  PUT /api/Products/1</text>
+<text x="16" y="164" class="d" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.00s" dur="0.12s" fill="freeze"/>            Product catalogue entry should only be editable by an admin</text>
+<text x="16" y="184" class="d" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.50s" dur="0.12s" fill="freeze"/>            returned 200 with no token — anyone can reach it</text>
+<text x="16" y="204" class="t" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="4.00s" dur="0.12s" fill="freeze"/></text>
+<text x="16" y="224" class="r" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="4.50s" dur="0.12s" fill="freeze"/>  CRITICAL  PUT /api/Hints/1</text>
+<text x="16" y="244" class="d" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="5.00s" dur="0.12s" fill="freeze"/>            Challenge hint should only be editable by an admin</text>
+<text x="16" y="264" class="d" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="5.50s" dur="0.12s" fill="freeze"/>            returned 200 with no token — anyone can reach it</text>
+</svg>

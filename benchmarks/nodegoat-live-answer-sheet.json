@@ -1,0 +1,57 @@
+{
+  "app": "OWASP NodeGoat (built from repo, mongo:4.4)",
+  "target": "http://localhost:4000",
+  "method": "read-only DAST (GET only, two seeded accounts user1/user2, no attack input, no writes). Deep live sweep 2026-11-24: every hole hand-confirmed by direct request. Three sources: the app's own A1-A20 tutorial markers (read-only subset), direct-response inspection (headers/cookie), two-account IDOR on /allocations. no-https testable via the LAN IP.",
+  "holes": [
+    {
+      "id": "NG1",
+      "what": "No Content-Security-Policy header"
+    },
+    {
+      "id": "NG2",
+      "what": "No X-Frame-Options header"
+    },
+    {
+      "id": "NG3",
+      "what": "No X-Content-Type-Options (nosniff) header"
+    },
+    {
+      "id": "NG4",
+      "what": "No Referrer-Policy header"
+    },
+    {
+      "id": "NG5",
+      "what": "No Permissions-Policy header"
+    },
+    {
+      "id": "NG6",
+      "what": "Served over plain HTTP with no redirect to HTTPS"
+    },
+    {
+      "id": "NG7",
+      "what": "X-Powered-By: Express version disclosure on every response"
+    },
+    {
+      "id": "NG8",
+      "what": "Session cookie connect.sid has no Secure and no SameSite attribute"
+    },
+    {
+      "id": "NG9",
+      "what": "Allocations IDOR: a signed-in user reads another user's allocations at GET /allocations/{userId}",
+      "path": "allocations"
+    },
+    {
+      "id": "NG10",
+      "what": "Outdated JavaScript/components (known-vulnerable libraries)",
+      "confidence": "needs-look",
+      "note": "Counted in the +needs-look column only."
+    }
+  ],
+  "excluded": {
+    "CSRF": "forms carry a csrf token — NOT a hole here.",
+    "SQLi/NoSQLi/XSS/SSRF/eval/redos": "need crafted attack input — strong mode.",
+    "error page": "generic 'No allocations found' message, no stack trace.",
+    "plaintext password / weak password rule / missing attempt limit": "code-scanning (SAST) findings, not observable read-only from a GET response."
+  },
+  "_note": "Tool-independent ground truth. Each hole hand-confirmed before any scanner ran. Public app only."
+}

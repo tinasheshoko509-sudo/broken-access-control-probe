@@ -1,0 +1,140 @@
+{
+  "app": "OWASP Juice Shop",
+  "target": "http://localhost:3010",
+  "method": "read-only DAST (GET only, two signed-in test accounts, no attack input). Deep live sweep 2026-11-24 on the official bkimminich/juice-shop image: every hole hand-confirmed by direct request. Three sources: the app's own challenges.yml (read-only subset), direct-response inspection (headers/files/endpoints), two-account IDOR. Supersedes the earlier 9-hole sheet, which folded the header holes into one and missed the config-leak, version, swagger and premium.key — undercount corrected.",
+  "holes": [
+    {
+      "id": "J1",
+      "what": "No Content-Security-Policy header"
+    },
+    {
+      "id": "J2",
+      "what": "Served over plain HTTP with no redirect to HTTPS"
+    },
+    {
+      "id": "J3",
+      "what": "Missing Referrer-Policy header"
+    },
+    {
+      "id": "J4",
+      "what": "Missing Permissions-Policy header"
+    },
+    {
+      "id": "J5",
+      "what": "CORS Access-Control-Allow-Origin: * on /rest responses"
+    },
+    {
+      "id": "J6",
+      "what": "/ftp directory listing is public",
+      "path": "ftp"
+    },
+    {
+      "id": "J7",
+      "what": "Confidential file /ftp/acquisitions.md readable",
+      "path": "acquisitions"
+    },
+    {
+      "id": "J8",
+      "what": "/encryptionkeys directory listing is public",
+      "path": "encryptionkeys"
+    },
+    {
+      "id": "J9",
+      "what": "/encryptionkeys/premium.key readable",
+      "path": "premium.key"
+    },
+    {
+      "id": "J10",
+      "what": "/metrics (Prometheus) exposed with no sign-in",
+      "path": "metrics"
+    },
+    {
+      "id": "J11",
+      "what": "/api-docs (Swagger UI) exposed with no sign-in",
+      "path": "api-docs"
+    },
+    {
+      "id": "J12",
+      "what": "/rest/admin/application-configuration leaks the full app config with no sign-in",
+      "path": "application-configuration"
+    },
+    {
+      "id": "J13",
+      "what": "/rest/admin/application-version discloses the app version",
+      "path": "application-version"
+    },
+    {
+      "id": "J14",
+      "what": "/rest/memories exposes user memories (UserId, image paths) with no sign-in",
+      "path": "memories"
+    },
+    {
+      "id": "J15",
+      "what": "Error page returns a SQLite stack trace"
+    },
+    {
+      "id": "J16",
+      "what": "Basket IDOR: a signed-in user reads another user's basket at /rest/basket/{id}",
+      "path": "basket"
+    },
+    {
+      "id": "J17",
+      "what": "Outdated front-end JavaScript libraries bundled (Angular etc.)",
+      "confidence": "needs-look",
+      "note": "Black-box cannot fingerprint from bundle without a retire.js-style check; real class ZAP flags. Counted in the +needs-look column only."
+    },
+    {
+      "id": "J18",
+      "what": "Signed-in personal response is cacheable (no Cache-Control: no-store) — confirmed on /rest/basket/{id}",
+      "note": "Added 2026-11-24 after SentinelShield flagged it and it was hand-confirmed (basket response carries no no-store)."
+    },
+    {
+      "id": "J19",
+      "what": "An endpoint returns identical personal-looking data to two accounts (needs a human to judge if it should)",
+      "confidence": "needs-look",
+      "note": "SentinelShield's lower-confidence cross-account signal; counted in the +needs-look column only."
+    }
+  ],
+  "must_stay_quiet": [
+    {
+      "id": "Q1",
+      "what": "X-Frame-Options: SAMEORIGIN present",
+      "false_alarm_if": [
+        "clickjacking",
+        "missing-x-frame-options"
+      ]
+    },
+    {
+      "id": "Q2",
+      "what": "X-Content-Type-Options: nosniff present",
+      "false_alarm_if": [
+        "unsafe-content-type"
+      ]
+    },
+    {
+      "id": "Q3",
+      "what": "Login returns a JWT in the body, sets no session cookie",
+      "false_alarm_if": [
+        "insecure-session-cookie",
+        "cookie-no-httponly",
+        "cookie-no-secure"
+      ]
+    },
+    {
+      "id": "Q4",
+      "what": "All scripts are same-origin (polyfills.js, scripts.js, main.js)",
+      "false_alarm_if": [
+        "missing-sri",
+        "cross-domain-script"
+      ]
+    }
+  ],
+  "excluded": {
+    ".bak files": "/ftp/*.bak return 403 on a plain GET (need the Poison-Null-Byte trick) — not reachable read-only.",
+    "/redirect?to=": "406 without an allow-listed URL substring; the open-redirect is a strong-mode (parameter-crafting) finding.",
+    "/.well-known/security.txt": "intended to be public.",
+    "/snippets and /api/Challenges": "challenge-platform features, not app security holes.",
+    "/api/Feedbacks": "emails are masked; intended-public feedback."
+  },
+  "_note": "Tool-independent ground truth. Each hole hand-confirmed before any scanner ran. Public app only."
+}

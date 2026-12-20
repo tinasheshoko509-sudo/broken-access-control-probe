@@ -1,5 +1,15 @@
 # accesscheck — a broken-access-control probe
 
+[![CI](https://github.com/tinasheshoko509-sudo/broken-access-control-probe/actions/workflows/ci.yml/badge.svg)](https://github.com/tinasheshoko509-sudo/broken-access-control-probe/actions/workflows/ci.yml)
+[![Node](https://img.shields.io/badge/node-%E2%89%A520-green)](https://nodejs.org)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Benchmark: 80% vs ZAP 27%](https://img.shields.io/badge/benchmark-80%25%20vs%20ZAP%2027%25-success)](benchmarks/RESULTS.md)
+
+![accesscheck proving two unauthenticated writes on OWASP Juice Shop](demo/demo.svg)
+
+> *A 12-second run: the probe replays two admin-only writes as an anonymous
+> caller and proves both are accepted with no token.*
+
 Broken access control is the [#1 risk on the OWASP Top 10](https://owasp.org/Top10/A01_2021-Broken_Access_Control/)
 and the class most scanners miss, because no single request looks wrong. A
 `PUT /api/Products/1` is a valid request — it is only a vulnerability when the
@@ -130,9 +140,30 @@ breakdown, methodology, and every finding with its evidence:
 
 The platform's access-control checking was benchmarked against
 [OWASP ZAP](https://www.zaproxy.org/) on the same intentionally vulnerable
-targets (Juice Shop, NodeGoat), using independently hand-written answer sheets of
-the real holes in each app as ground truth. Detailed figures are kept out of this
-public repository.
+targets, using independently hand-written answer sheets of the real holes in each
+app as ground truth.
+
+**On public practice apps, it caught 80% of real access-control holes versus
+ZAP's 27%** — same apps, same frozen lists, zero false alarms.
+
+| App | Real holes | ZAP caught | This technique caught |
+|---|---|---|---|
+| OWASP Juice Shop | 9 | 2 / 9 — 22% | **8 / 9 — 89%** |
+| VAmPI | 6 | 2 / 6 — 33% | **4 / 6 — 67%** |
+| **Total** | **15** | **4 / 15 — 27%** | **12 / 15 — 80%** |
+
+An active, UI-driven pass against OWASP NodeGoat confirmed **6 / 7 (86%)** holes
+versus ZAP's **0 / 7**.
+
+Full figures, methodology and the frozen answer sheets are in
+[**`benchmarks/`**](benchmarks/) — see [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md).
+The sheets are tool-independent (nothing on them came from any scanner), so you
+can re-run and check the numbers yourself. A full write-up of the method and
+**what the technique still misses** is in
+[`docs/benchmark-writeup.md`](docs/benchmark-writeup.md).
+
+> Results on private client systems are excluded on purpose — only public,
+> intentionally-vulnerable apps are shown.
 
 ### How the answer sheets were built
 

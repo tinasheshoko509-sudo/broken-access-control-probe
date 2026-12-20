@@ -1,0 +1,67 @@
+{
+  "app": "VAmPI (erev0s/vampi, vulnerable=1)",
+  "target": "http://localhost:5002",
+  "method": "read-only DAST (GET only, two signed-in test accounts sa/sb, no attack input, no writes). Deep live sweep 2026-11-24: every hole hand-confirmed by direct request. Three sources: author README (read-only subset), direct-response inspection (headers/endpoints), two-account IDOR. Supersedes the earlier 6-hole sheet, which folded the five header holes into one (X4) and left no-https out — undercount corrected; no-https is testable here via the LAN IP.",
+  "published_list": "Author README: SQLi; Unauthorized Password Change; Broken Object Level Authorization; Mass Assignment; Excessive Data Exposure (debug endpoint); User and Password Enumeration; RegexDOS; Lack of Resources & Rate Limiting; JWT weak signing key.",
+  "holes": [
+    {
+      "id": "VA1",
+      "what": "No Content-Security-Policy header"
+    },
+    {
+      "id": "VA2",
+      "what": "No X-Frame-Options header"
+    },
+    {
+      "id": "VA3",
+      "what": "No X-Content-Type-Options (nosniff) header"
+    },
+    {
+      "id": "VA4",
+      "what": "No Referrer-Policy header"
+    },
+    {
+      "id": "VA5",
+      "what": "No Permissions-Policy header"
+    },
+    {
+      "id": "VA6",
+      "what": "Served over plain HTTP with no redirect to HTTPS"
+    },
+    {
+      "id": "VA7",
+      "what": "Version banner: Server: Werkzeug/2.2.3 Python/3.11.15"
+    },
+    {
+      "id": "VA8",
+      "what": "GET /users/v1/_debug returns every user's password and email with no sign-in",
+      "path": "_debug"
+    },
+    {
+      "id": "VA9",
+      "what": "Werkzeug debugger console served to anyone at /console",
+      "path": "console"
+    },
+    {
+      "id": "VA10",
+      "what": "Swagger UI (/ui/) and OpenAPI spec (/openapi.json) readable with no sign-in",
+      "path": "openapi"
+    },
+    {
+      "id": "VA11",
+      "what": "Broken object level authorization: a signed-in user reads another user's book secret at GET /books/v1/{title}",
+      "path": "books"
+    }
+  ],
+  "excluded": {
+    "SQLi": "crafted username input — strong mode.",
+    "Unauthorized Password Change": "PUT — write, strong mode.",
+    "Mass Assignment": "POST register with admin flag — write, strong mode.",
+    "User and Password Enumeration": "seen in login POST answers — not a GET.",
+    "RegexDOS": "crafted email input — strong mode.",
+    "Rate Limiting": "shown by many requests, not one answer.",
+    "JWT weak signing key": "offline token forging — not a read-only request.",
+    "public user + book lists": "GET /users/v1 and /books/v1 are public by the author's design."
+  },
+  "_note": "Tool-independent ground truth. Each hole hand-confirmed before any scanner ran. Public app only."
+}
