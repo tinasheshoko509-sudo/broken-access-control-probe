@@ -60,7 +60,7 @@ A machine-readable report is one flag away — see [`demo/sample-report.json`](d
 node src/cli.js demo/juice-shop.json --allow-writes --json
 ```
 
-The process exits non-zero when any hole is proven, so it can gate a CI pipeline.
+The process exits non-zero when any hole is proven, so it can gate a CI pipeline. Run the unit tests with `npm test` (offline, no install required beyond Node 20+).
 
 ---
 
